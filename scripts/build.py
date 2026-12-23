@@ -70,7 +70,7 @@ def write(file, head, rows):
 
 
 F = ("arrived", "left", "net")
-for y in years:  # before 1992 CSO's figures for men and women don't add up to its totals, so they are left blank
+for y in years:  # before 1992 CSO has only net figures for men and women, and they don't add up to its totals, so they are left out
     for s in ("Male", "Female"):
         for f in F if y < 1992 else ():
             flow[s, "All countries", y, f] = None

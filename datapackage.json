@@ -50,7 +50,7 @@
           {
             "name": "year",
             "type": "year",
-            "description": "Year to the end of April.",
+            "description": "Year to April (mid-April in older editions, the end of April since 2020).",
             "constraints": {
               "required": true
             }
@@ -73,7 +73,7 @@
           {
             "name": "arrived_men",
             "type": "integer",
-            "description": "Men and boys who moved to Ireland. The columns for men and women are blank before 1992, when the published figures don't add up."
+            "description": "Men and boys who moved to Ireland. Arrivals and departures of men and women aren't published before 1992. We left out the published net figures for those years, because they don't add up to the total."
           },
           {
             "name": "left_men",
@@ -118,7 +118,7 @@
           {
             "name": "year",
             "type": "year",
-            "description": "Year to the end of April.",
+            "description": "Year to April (mid-April in older editions, the end of April since 2020).",
             "constraints": {
               "required": true
             }
@@ -165,7 +165,7 @@
           {
             "name": "year",
             "type": "year",
-            "description": "Year to the end of April.",
+            "description": "Year to April (mid-April in older editions, the end of April since 2020).",
             "constraints": {
               "required": true
             }
@@ -205,7 +205,7 @@
     {
       "name": "net-migration",
       "title": "48,000 more people moved to Ireland than left in the year to April 2026. In 1989, 44,000 more left",
-      "description": "People arriving less people leaving, in thousands, in years to the end of April. Blue: more arrived. Orange: more left. Estimates by the Central Statistics Office.",
+      "description": "People arriving less people leaving, in thousands, in years to April. Blue: more arrived. Orange: more left. Estimates by the Central Statistics Office; 2023 to 2026 are preliminary.",
       "resources": [
         "yearly"
       ],
@@ -333,7 +333,7 @@
     {
       "name": "irish-citizens",
       "title": "35,000 Irish citizens left in the year to April 2026 and 30,000 came back. In 2012, 50,000 left",
-      "description": "Irish citizens moving out of and into Ireland, in thousands, in years to the end of April. Estimates by the Central Statistics Office.",
+      "description": "Irish citizens moving out of and into Ireland, in thousands, in years to April. Estimates by the Central Statistics Office; 2023 to 2026 are preliminary.",
       "resources": [
         "by_citizenship"
       ],
