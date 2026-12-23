@@ -1,0 +1,463 @@
+{
+  "name": "ireland-migration",
+  "title": "Migration to and from Ireland",
+  "description": "People moving to and from Ireland each year since 1987, by country and citizenship. About 48,000 more arrived than left in the year to April 2026; in 1989, 44,000 more left.",
+  "keywords": [
+    "ireland immigration",
+    "ireland emigration statistics",
+    "net migration ireland",
+    "irish emigration by year",
+    "irish emigration to australia",
+    "people leaving ireland",
+    "immigration to ireland by country",
+    "cso migration estimates"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Central Statistics Office Ireland, Population and Migration Estimates (PEA18, PEA23, PEA24)",
+      "path": "https://data.cso.ie/table/PEA18"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 600,
+    "gate": {
+      "minRows": 40,
+      "maxKeyLoss": 0,
+      "dateField": "year"
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/yearly.csv",
+      "name": "yearly",
+      "title": "People moving to and from Ireland, one row per year",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year to the end of April.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "arrived",
+            "type": "integer",
+            "description": "People who moved to Ireland."
+          },
+          {
+            "name": "left",
+            "type": "integer",
+            "description": "People who moved away."
+          },
+          {
+            "name": "net",
+            "type": "integer",
+            "description": "People who arrived less people who left."
+          },
+          {
+            "name": "arrived_men",
+            "type": "integer",
+            "description": "Men and boys who moved to Ireland. The columns for men and women are blank before 1992, when the published figures don't add up."
+          },
+          {
+            "name": "left_men",
+            "type": "integer",
+            "description": "Men and boys who moved away."
+          },
+          {
+            "name": "net_men",
+            "type": "integer",
+            "description": "Men and boys who arrived less those who left."
+          },
+          {
+            "name": "arrived_women",
+            "type": "integer",
+            "description": "Women and girls who moved to Ireland."
+          },
+          {
+            "name": "left_women",
+            "type": "integer",
+            "description": "Women and girls who moved away."
+          },
+          {
+            "name": "net_women",
+            "type": "integer",
+            "description": "Women and girls who arrived less those who left."
+          }
+        ],
+        "primaryKey": [
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "data/by_country.csv",
+      "name": "by_country",
+      "title": "By country or group of countries people came from or went to",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year to the end of April.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country, or group of countries, people came from or went to.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "arrived",
+            "type": "integer",
+            "description": "People who moved to Ireland from there."
+          },
+          {
+            "name": "left",
+            "type": "integer",
+            "description": "People who moved there from Ireland."
+          },
+          {
+            "name": "net",
+            "type": "integer",
+            "description": "People who arrived less people who left, worked out by DataHub."
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "country"
+        ]
+      }
+    },
+    {
+      "path": "data/by_citizenship.csv",
+      "name": "by_citizenship",
+      "title": "By citizenship of the person moving",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year to the end of April.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "citizenship",
+            "type": "string",
+            "description": "Citizenship of the people moving.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "arrived",
+            "type": "integer",
+            "description": "People who moved to Ireland."
+          },
+          {
+            "name": "left",
+            "type": "integer",
+            "description": "People who moved away. Blank before 2006."
+          },
+          {
+            "name": "net",
+            "type": "integer",
+            "description": "People who arrived less people who left, worked out by DataHub. Blank before 2006."
+          }
+        ],
+        "primaryKey": [
+          "year",
+          "citizenship"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "net-migration",
+      "title": "48,000 more people moved to Ireland than left in the year to April 2026. In 1989, 44,000 more left",
+      "description": "People arriving less people leaving, in thousands, in years to the end of April. Blue: more arrived. Orange: more left. Estimates by the Central Statistics Office.",
+      "resources": [
+        "yearly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.net) / 1000",
+            "as": "n"
+          },
+          {
+            "calculate": "toNumber(datum.arrived)",
+            "as": "a"
+          },
+          {
+            "calculate": "toNumber(datum.left)",
+            "as": "l"
+          },
+          {
+            "calculate": "format(datum.n, '+.0f')",
+            "as": "lab"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "values": [
+                1990,
+                1995,
+                2000,
+                2005,
+                2010,
+                2015,
+                2020,
+                2025
+              ],
+              "labelAngle": 0,
+              "offset": 4,
+              "domain": false,
+              "ticks": false
+            }
+          },
+          "y": {
+            "field": "n",
+            "type": "quantitative",
+            "title": "Arrivals less departures, thousand people",
+            "scale": {
+              "domain": [
+                -55,
+                115
+              ],
+              "nice": false
+            },
+            "axis": {
+              "tickCount": 7
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": "datum.n < 0",
+                  "value": "#d97706"
+                },
+                "value": "#2563eb"
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year to April"
+                },
+                {
+                  "field": "a",
+                  "type": "quantitative",
+                  "title": "Arrived",
+                  "format": ","
+                },
+                {
+                  "field": "l",
+                  "type": "quantitative",
+                  "title": "Left",
+                  "format": ","
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === 1989 || datum.yr === 2007 || datum.yr === 2012 || datum.yr === 2024 || datum.yr === 2026"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 12,
+              "fontWeight": "bold",
+              "dy": {
+                "expr": "datum.n < 0 ? 11 : -9"
+              },
+              "color": "#374151"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "irish-citizens",
+      "title": "35,000 Irish citizens left in the year to April 2026 and 30,000 came back. In 2012, 50,000 left",
+      "description": "Irish citizens moving out of and into Ireland, in thousands, in years to the end of April. Estimates by the Central Statistics Office.",
+      "resources": [
+        "by_citizenship"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "padding": {
+          "right": 110
+        },
+        "transform": [
+          {
+            "filter": "datum.citizenship === 'Irish'"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "filter": "datum.yr >= 2006"
+          },
+          {
+            "calculate": "toNumber(datum.left) / 1000",
+            "as": "Left"
+          },
+          {
+            "calculate": "toNumber(datum.arrived) / 1000",
+            "as": "Came back"
+          },
+          {
+            "fold": [
+              "Left",
+              "Came back"
+            ],
+            "as": [
+              "way",
+              "v"
+            ]
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "calculate": "datum.way + ' ' + format(datum.v, '.0f')",
+            "as": "lab"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "title": null,
+            "scale": {
+              "domainMin": 2006,
+              "nice": false,
+              "zero": false
+            },
+            "axis": {
+              "format": "d",
+              "grid": false,
+              "tickCount": 8
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Irish citizens, thousand",
+            "scale": {
+              "domainMin": 0
+            },
+            "axis": {
+              "tickCount": 6
+            }
+          },
+          "color": {
+            "field": "way",
+            "type": "nominal",
+            "legend": null,
+            "scale": {
+              "domain": [
+                "Left",
+                "Came back"
+              ],
+              "range": [
+                "#d97706",
+                "#2563eb"
+              ]
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 3
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr === datum.last"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 7,
+              "fontSize": 14,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

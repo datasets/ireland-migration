@@ -1,0 +1,27 @@
+{
+  "retrieved": "2026-12-23",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets)",
+  "files": [
+    {
+      "name": "PEA18.csv",
+      "url": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/PEA18/CSV/1.0/en",
+      "bytes": 455562,
+      "sha256": "9fb2a23694c1167e6cb0041e9875ca93143608d959b62885dfd7d91c71928cdd",
+      "updatedByCso": "2026-08-24"
+    },
+    {
+      "name": "PEA23.csv",
+      "url": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/PEA23/CSV/1.0/en",
+      "bytes": 53521,
+      "sha256": "7d2e126fc5c7484f6ed196f65416bad8a0df4f52eaebd0fb53b72481f851d28d",
+      "updatedByCso": "2026-08-24"
+    },
+    {
+      "name": "PEA24.csv",
+      "url": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/PEA24/CSV/1.0/en",
+      "bytes": 79526,
+      "sha256": "1d729e87a1a5f257868ec8f9a1ede32d1af8098a26b2f3ad95f1b8d470e1eace",
+      "updatedByCso": "2026-08-24"
+    }
+  ]
+}
